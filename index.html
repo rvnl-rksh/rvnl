@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>RVNL Countdown</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+
+body{
+
+margin:0;
+height:100vh;
+
+font-family:Arial, Helvetica, sans-serif;
+
+color:black;
+
+background:
+linear-gradient(rgba(70,150,70,0.45),rgba(20,100,40,0.45)),
+url("https://www.bizarexpedition.com/api/uploads/blogdetail/file-1774333979884.jpg");
+
+background-size:cover;
+background-position:130% 130%;
+
+}
+
+
+
+.container{
+
+height:0vh;
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:space-between;
+
+align-items:center;
+
+padding:25px;
+
+}
+
+
+
+/* TOP HEADER */
+
+
+.header{
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+gap:35px;
+
+}
+
+
+.logo{
+
+width:130px;
+
+height:140px;
+
+object-fit:contain;
+
+}
+
+
+.company{
+
+font-size:80px;
+
+font-weight:900;
+
+}
+
+
+
+
+/* COUNTDOWN */
+
+
+.timeline-title{
+
+font-size:65px;
+
+font-weight:900;
+
+text-align:center;
+
+margin-bottom:50px;
+
+}
+
+
+
+.countdown-container{
+
+background:rgba(255,255,255,0.70);
+
+border:8px solid black;
+
+border-radius:30px;
+
+padding:35px;
+
+display:flex;
+
+gap:35px;
+
+justify-content:center;
+
+}
+
+
+
+.count-box{
+
+width:200px;
+
+height:170px;
+
+background:white;
+
+border:6px solid black;
+
+border-radius:20px;
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+}
+
+
+
+.number{
+
+font-size:85px;
+
+font-weight:900;
+
+line-height:1;
+
+}
+
+
+.text{
+
+font-size:30px;
+
+font-weight:bold;
+
+margin-top:10px;
+
+}
+
+
+
+.second{
+
+animation:move 1s infinite;
+
+}
+
+
+
+@keyframes move{
+
+0%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-20px);
+}
+
+100%{
+transform:translateY(0);
+}
+
+}
+
+
+
+
+/* PROJECT TEXT */
+
+
+.project{
+
+font-size:68px;
+
+font-weight:900;
+
+text-align:center;
+
+}
+
+
+
+
+/* BOTTOM BOXES */
+
+
+.cards{
+
+width:95%;
+
+display:flex;
+
+justify-content:space-around;
+
+gap:30px;
+
+}
+
+
+.card{
+
+width:40%;
+
+height:190px;
+
+background:rgba(255,255,255,0.75);
+
+border:8px solid black;
+
+border-radius:25px;
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+font-size:45px;
+
+font-weight:bold;
+
+text-align:center;
+
+}
+
+
+.icon{
+
+font-size:65px;
+
+}
+
+
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+<div class="container">
+
+
+<!-- TOP -->
+
+<div class="header">
+
+<img src="rvnl.jpg" class="logo">
+
+<div class="company">
+
+Rail Vikas Nigam Limited
+
+</div>
+
+</div>
+
+
+
+
+
+<!-- COUNTDOWN -->
+
+
+<div>
+
+
+<div class="timeline-title">
+
+PROJECT TIMELINE
+
+</div>
+
+
+
+<div class="countdown-container">
+
+
+<div class="count-box">
+
+<div class="number" id="days">00</div>
+
+<div class="text">DAYS</div>
+
+</div>
+
+
+
+
+<div class="count-box">
+
+<div class="number" id="hours">00</div>
+
+<div class="text">HOURS</div>
+
+</div>
+
+
+
+
+<div class="count-box">
+
+<div class="number" id="minutes">00</div>
+
+<div class="text">MINUTES</div>
+
+</div>
+
+
+
+
+<div class="count-box">
+
+<div class="number second" id="seconds">00</div>
+
+<div class="text">SECONDS</div>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<div class="project">
+
+TIME LEFT FOR TRAIN FROM RISHIKESH TO KARNAPRAYAG
+
+</div>
+
+
+
+
+
+
+<!-- BOTTOM INFORMATION -->
+
+
+<div class="cards">
+
+
+<div class="card">
+
+<img src="calender.jpg" width="70">
+
+
+TARGET DATE
+
+<br>
+
+26 JAN 2028
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">🚆</div>
+
+ROUTE
+
+<br>
+
+RISHIKESH TO KARNAPRAYAG
+
+</div>
+
+
+<div class="card">
+
+<img src="rvnl.jpg" width="70">
+
+PROJECT
+
+<br>
+
+UNDER CONSTRUCTION
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<script>
+
+
+let targetDate = new Date("January 26, 2028 00:00:00").getTime();
+
+
+
+function updateTimer(){
+
+
+let now = new Date().getTime();
+
+
+let difference = targetDate - now;
+
+
+
+let days=Math.floor(difference/(1000*60*60*24));
+
+let hours=Math.floor(
+(difference%(1000*60*60*24))/(1000*60*60)
+);
+
+
+let minutes=Math.floor(
+(difference%(1000*60*60))/(1000*60)
+);
+
+
+let seconds=Math.floor(
+(difference%(1000*60))/1000
+);
+
+
+
+document.getElementById("days").innerHTML=days;
+
+document.getElementById("hours").innerHTML=hours;
+
+document.getElementById("minutes").innerHTML=minutes;
+
+document.getElementById("seconds").innerHTML=seconds;
+
+
+}
+
+
+
+setInterval(updateTimer,1000);
+
+updateTimer();
+
+
+
+</script>
+
+
+</body>
+</html>
